@@ -1,0 +1,14 @@
+# Live Basalt models (%i = qwen4 or inkling). llama-swap starts and stops these; nothing is enabled at login.
+# Basalt runs in its own bwrap sandbox: no network, no home folder, no keys.
+[Unit]
+Description=Basalt model %i for llama-swap
+PartOf=llama-swap.service
+
+[Service]
+ExecStart=%h/Projects/engines/scripts/live.sh %i
+ExecStopPost=%h/Projects/engines/scripts/wait_vram.sh
+NoNewPrivileges=yes
+MemoryMax=42G
+MemoryHigh=40G
+TasksMax=4096
+TimeoutStopSec=30

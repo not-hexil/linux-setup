@@ -1,0 +1,23 @@
+{
+    "apps": {
+        "editor": [
+            "caelestia",
+            "app",
+            "-e",
+            "terminal",
+            "micro"
+        ],
+        "browser": [
+        	"vivaldi"
+        ],
+        "fileExplorer": [
+        	"thunar"
+        ],
+        "shell": [
+        	"fish"
+        ],
+        "terminal": [
+        	"foot"
+        ]
+    }
+}

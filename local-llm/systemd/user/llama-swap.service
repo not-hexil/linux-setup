@@ -1,0 +1,16 @@
+[Unit]
+Description=llama-swap local model router
+# No After=default.target: WantedBy=default.target already orders it, and both together form a cycle.
+# Stop restart-looping on a broken config (RestartSec=5 alone never hits the default limit).
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Environment=LLAMA_CACHE=%h/Projects/models
+ExecStart=%h/.local/bin/llama-swap --config %h/.config/llama-swap/config.yaml --listen 127.0.0.1:8080 --watch-config
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=%h/.config/llama-swap/env
+
+[Install]
+WantedBy=default.target

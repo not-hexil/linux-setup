@@ -1,0 +1,93 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": true,
+            "base": 0.30,
+            "layers": 0.2
+        }
+    },
+    "background": {
+            "enabled": true,
+            "wallpaperEnabled": true,
+            "desktopClock": {
+                "enabled": true,
+                "scale": 1.0,
+                "position": "bottom-right",
+                "invertColors": false,
+                "background": {
+                    "enabled": true,
+                    "opacity": 0.2,
+                    "blur": false
+                },
+                "shadow": {
+                    "enabled": true,
+                    "opacity": 0.7,
+                    "blur": 0.4
+                }
+            },
+            "visualiser": {
+                "enabled": true,
+                "autoHide": true,
+                "blur": false,
+                "rounding": 1,
+                "spacing": 1
+            }
+        },
+    "bar": {
+        "activeWindow": {
+            "compact": true,
+            "inverted": true
+        },
+        "clock": {
+            "background": true,
+            "showDate": true,
+            "showIcon": false
+        },
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": false,
+                "id": "audio"
+            },
+            {
+                "enabled": true,
+                "id": "microphone"
+            },
+            {
+                "enabled": false,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": false,
+                "id": "battery"
+            }
+        ],
+        "tray": {
+            "background": true,
+            "compact": true,
+            "recolour": true
+        }
+    },
+    "general": {
+        "apps": {
+            "terminal": [
+                "foot"
+            ]
+        }
+    },
+    "services": {
+        "clockFormat": "TwentyFourHour",
+        "weatherUnits": "Celsius"
+    }
+}

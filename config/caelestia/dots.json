@@ -1,0 +1,53 @@
+{
+    "groups": {
+        "apps": [
+            "spotify",
+            "todoist"
+        ],
+        "aur_helper": [
+            "paru"
+        ],
+        "browser": [
+        ],
+        "chat": [
+        ],
+        "compositor": [
+            "hypr"
+        ],
+        "editor": [
+            "micro",
+            "zed"
+        ],
+        "files": [
+            "thunar"
+        ],
+        "shell": [
+            "fish"
+        ],
+        "sysmon": [
+            "btop"
+        ],
+        "system": [
+            "auth",
+            "bluetooth",
+            "clipboard",
+            "network",
+            "pipewire",
+            "tools",
+            "uwsm"
+        ],
+        "terminal": [
+            "foot"
+        ],
+        "theming": [
+            "fonts",
+            "gtk",
+            "qt"
+        ]
+    },
+    "source": {
+        "branch": "main",
+        "url": "https://github.com/caelestia-dots/caelestia.git"
+    },
+    "version": 1
+}

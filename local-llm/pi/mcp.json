@@ -1,0 +1,10 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "memory": {
+      "url": "http://127.0.0.1:8098/mcp",
+      "description": "Shared memory of all projects: past decisions, changes, problems and results by Claude and the local models",
+      "exposure": "direct"
+    }
+  }
+}

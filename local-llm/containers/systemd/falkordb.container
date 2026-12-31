@@ -1,0 +1,25 @@
+# Graph database for the shared project memory. Reachable from this machine only; browser at http://127.0.0.1:3000
+[Unit]
+Description=FalkorDB (project memory)
+
+[Container]
+Image=docker.io/falkordb/falkordb@sha256:14ea810bac19deadf2437063e47207cbe504bcc7bfca8d040e24608a72141157
+ContainerName=falkordb
+PublishPort=127.0.0.1:6379:6379
+PublishPort=127.0.0.1:3000:3000
+Volume=%h/Projects/llm-workspace/services/falkordb:/var/lib/falkordb/data
+Environment=REDIS_ARGS="--appendonly yes --save 60 1"
+NoNewPrivileges=true
+DropCapability=all
+AddCapability=SETUID SETGID CHOWN DAC_OVERRIDE
+
+[Service]
+Restart=on-failure
+MemoryMax=3G
+
+[Install]
+WantedBy=default.target
+
+[Quadlet]
+# Local only: do not wait up to 90 s for a network at login.
+DefaultDependencies=false

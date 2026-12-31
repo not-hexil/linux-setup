@@ -1,0 +1,18 @@
+# Not ticked by default.
+
+[More apps]
+ghostty
+gimp
+obs-studio
+scrcpy
+todoist-appimage
+
+[Nano]
+nano
+nano-syntax-highlighting
+
+[Email from the terminal]
+perl-authen-sasl
+perl-io-socket-ssl
+perl-mime-tools
+s-nail

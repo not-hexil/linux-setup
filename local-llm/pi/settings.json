@@ -1,0 +1,7 @@
+{
+  "defaultProvider": "local",
+  "defaultModel": "inkling-2-mini-gsq",
+  "defaultThinkingLevel": "medium",
+  "enabledModels": ["local/*"],
+  "extensions": ["-builtin:llama.cpp"]
+}

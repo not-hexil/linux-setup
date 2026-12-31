@@ -1,0 +1,41 @@
+# Not ticked by default.
+
+[Containers]
+podman
+podman-compose
+podman-docker
+
+[Virtual machines]
+qemu-desktop
+virt-manager
+virtme-ng
+
+[Languages]
+go
+gradle
+jdk21-openjdk
+pnpm
+rustup
+uv
+
+[Python packaging]
+python-build
+python-hatch
+python-hatch-vcs
+python-installer
+python-packaging
+python-sphinx
+python-sphinx_rtd_theme
+
+[Build and debugging]
+ccache
+d-spy
+extra-cmake-modules
+graphviz
+meson
+qt5-tools
+
+[Graphics and 3D]
+blender
+renderdoc
+vulkan-validation-layers

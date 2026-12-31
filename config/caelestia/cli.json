@@ -1,0 +1,8 @@
+{
+    "theme": {
+        "postHook": "sudo -n astra-airlock --sync"
+    },
+    "wallpaper": {
+        "postHook": "sudo -n astra-airlock --sync"
+    }
+}

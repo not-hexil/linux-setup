@@ -1,0 +1,94 @@
+# llama-swap config — Qwen4 and Inkling on Basalt (2026-12-23), Gemma on llama.cpp
+# Models are fetched once by ~/Projects/llm-workspace/prefetch.sh; --offline stops any re-download here.
+healthCheckTimeout: 300
+logLevel: info
+startPort: 10001
+
+apiKeys:
+  - "${env.LLAMA_SWAP_API_KEY}"
+macros:
+  "server": "${env.HOME}/Projects/llm-workspace/src/llama.cpp/build/bin/llama-server"
+  "common": "--host 127.0.0.1 --offline --jinja -fa on --threads 8 --cors-origins http://127.0.0.1:8080,http://localhost:8080 --no-cors-credentials"
+models:
+  # Basalt models run as basalt@<name>.service (~/Projects/engines/scripts/live.sh): own sandbox, and a proxy that removes our API key.
+  # Settings such as context and sampling are in live.sh.
+  # Planner / analyst — NVFP4, ~350-400 tok/s, 128K. Phase 1 scores (GGUF): planner 86.7, analyst 84.7.
+  "qwen4-35b-a3b":
+    name: "Qwen4 35B-A3B (Basalt) — planner, analyst, coder-fast, ui-2, rag"
+    aliases: ["planner", "architect", "analyst", "coder-fast", "ui-2", "rag"]
+    ttl: 1800
+    cmd: /usr/bin/systemctl --user start --wait basalt@qwen4.service
+    cmdStop: /usr/bin/systemctl --user stop basalt@qwen4.service
+    proxy: http://127.0.0.1:8095
+    checkEndpoint: /health
+    disableKeepAlives: true
+
+  # Coder / reviewer / ui — NVFP4, ~170-215 tok/s, 128K. Phase 1 scores (GGUF): coder 82.5, reviewer 95.6.
+  "inkling-2-mini":
+    name: "Inkling-2-Mini (Basalt) — coder, reviewer, ui, planner-2"
+    aliases: ["coder", "code", "reviewer", "review", "ui", "planner-2", "inkling-2-mini-gsq"]
+    ttl: 1800
+    cmd: /usr/bin/systemctl --user start --wait basalt@inkling.service
+    cmdStop: /usr/bin/systemctl --user stop basalt@inkling.service
+    proxy: http://127.0.0.1:8094
+    checkEndpoint: /health
+    disableKeepAlives: true
+
+  # Fast / vision / extraction — fully on GPU, MTP speculative decoding, vision always on (mmproj ~175 MB).
+  "gemma-4-12b":
+    name: "Gemma 4 12B — fast, docs, rag-swift"
+    aliases: ["fast", "vision", "extraction", "docs", "rag-swift"]
+    ttl: 1800
+    cmd: |
+      ${server} ${common}
+      --port ${PORT}
+      -hf unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL
+      --spec-type draft-mtp --spec-draft-n-max 4
+      -c 131072 -np 1
+      -ctk q8_0 -ctv q8_0
+      --temp 1.0 --top-p 0.95 --top-k 64
+
+  # Fallbacks on llama.cpp, no role: ask for them by id if Basalt fails.
+  "qwen4-35b-a3b-gguf":
+    name: "Qwen4 35B-A3B GGUF — fallback"
+    ttl: 1800
+    cmd: |
+      ${server} ${common}
+      --port ${PORT}
+      -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+      --load-mode mmap --lazy-mode on
+      -ot per_layer_token_embd=CPU
+      --n-cpu-moe 25
+      --no-mmproj
+      -c 131072 -np 1
+      -ctk q8_0 -ctv q8_0
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+  "inkling-2-mini-gguf":
+    name: "Inkling-2-Mini GSQ GGUF — fallback"
+    ttl: 1800
+    cmd: |
+      ${server} ${common}
+      --port ${PORT}
+      -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF:IQ3_S
+      --no-mmproj
+      -fitt 1536
+      -c 65536 -np 1
+      -ctk q8_0 -ctv q8_0
+      --temp 1.0
+
+  # Embeddings for the project memory (~/Projects/llm-workspace/memory). CPU only, stays loaded beside the chat model.
+  "embed":
+    name: "Qwen3-Embedding 0.6B (CPU)"
+    cmd: |
+      ${server} --host 127.0.0.1 --offline --port ${PORT}
+      -m ${env.HOME}/Projects/models/manual/embed/Qwen3-Embedding-0.6B-Q8_0.gguf
+      --embedding --pooling last
+      --device none --threads 4
+      -c 8192 -b 8192 -ub 8192
+
+groups:
+  "retrieval":
+    persistent: true     # chat-model swaps never unload it
+    swap: false
+    exclusive: false     # loading it never unloads the chat model
+    members: ["embed"]
